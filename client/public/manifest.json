@@ -1,0 +1,15 @@
+{
+  "short_name": "AmazonClone",
+  "name": "AmazonClone - Online Shopping",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ff9900",
+  "background_color": "#ffffff"
+}

@@ -1,0 +1,63 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F7931E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD23F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2C3E50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#34495E;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shopping bag icon -->
+  <path d="M15 20 L15 45 C15 50 18 55 25 55 L35 55 C42 55 45 50 45 45 L45 20 L15 20 Z" 
+        fill="url(#logoGradient)" 
+        stroke="#E74C3C" 
+        stroke-width="2"/>
+  
+  <!-- Bag handles -->
+  <path d="M20 20 L20 15 C20 12 22 10 25 10 L35 10 C38 10 40 12 40 15 L40 20" 
+        fill="none" 
+        stroke="url(#logoGradient)" 
+        stroke-width="3" 
+        stroke-linecap="round"/>
+  
+  <!-- Shopping cart wheels -->
+  <circle cx="25" cy="50" r="3" fill="#2C3E50"/>
+  <circle cx="35" cy="50" r="3" fill="#2C3E50"/>
+  
+  <!-- Cart body -->
+  <rect x="50" y="25" width="30" height="20" rx="3" fill="url(#logoGradient)"/>
+  <rect x="55" y="30" width="20" height="10" rx="2" fill="white" opacity="0.8"/>
+  
+  <!-- Cart handle -->
+  <path d="M80 30 L85 25 L90 30" 
+        fill="none" 
+        stroke="url(#logoGradient)" 
+        stroke-width="2" 
+        stroke-linecap="round"/>
+  
+  <!-- Company name -->
+  <text x="100" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="url(#textGradient)">
+    ShopHub
+  </text>
+  
+  <!-- Tagline -->
+  <text x="100" y="40" font-family="Arial, sans-serif" font-size="10" fill="#7F8C8D">
+    Your Ultimate Shopping Experience
+  </text>
+  
+  <!-- Decorative elements -->
+  <circle cx="170" cy="15" r="2" fill="#FF6B35" opacity="0.6">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="180" cy="25" r="1.5" fill="#F7931E" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;1;0.8" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="175" cy="35" r="1" fill="#FFD23F" opacity="0.7">
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
