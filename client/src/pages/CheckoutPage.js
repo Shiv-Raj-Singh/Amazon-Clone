@@ -269,7 +269,9 @@ const CheckoutPage = () => {
                       required
                     >
                       <option value="card">Credit/Debit Card</option>
-                      <option value="paypal">PayPal</option>
+                      <option value="upi">UPI</option>
+                      <option value="netbanking">Net Banking</option>
+                      <option value="wallet">Digital Wallet</option>
                       <option value="cod">Cash on Delivery</option>
                     </Form.Select>
                   </Form.Group>
@@ -325,6 +327,79 @@ const CheckoutPage = () => {
                           required
                         />
                       </Form.Group>
+                    </>
+                  )}
+
+                  {formData.paymentMethod === 'upi' && (
+                    <>
+                      <Form.Group className="mb-3">
+                        <Form.Label>UPI ID *</Form.Label>
+                        <Form.Control
+                          type="text"
+                          name="upiId"
+                          value={cardData.upiId || ''}
+                          onChange={handleCardChange}
+                          placeholder="yourname@paytm"
+                          required
+                        />
+                        <Form.Text className="text-muted">
+                          Enter your UPI ID (e.g., yourname@paytm, yourname@googlepay)
+                        </Form.Text>
+                      </Form.Group>
+                      <Alert variant="info">
+                        You will be redirected to your UPI app to complete the payment.
+                      </Alert>
+                    </>
+                  )}
+
+                  {formData.paymentMethod === 'netbanking' && (
+                    <>
+                      <Form.Group className="mb-3">
+                        <Form.Label>Select Bank *</Form.Label>
+                        <Form.Select
+                          name="bank"
+                          value={cardData.bank || ''}
+                          onChange={handleCardChange}
+                          required
+                        >
+                          <option value="">Select your bank</option>
+                          <option value="sbi">State Bank of India</option>
+                          <option value="hdfc">HDFC Bank</option>
+                          <option value="icici">ICICI Bank</option>
+                          <option value="axis">Axis Bank</option>
+                          <option value="kotak">Kotak Mahindra Bank</option>
+                          <option value="pnb">Punjab National Bank</option>
+                          <option value="bob">Bank of Baroda</option>
+                          <option value="canara">Canara Bank</option>
+                        </Form.Select>
+                      </Form.Group>
+                      <Alert variant="info">
+                        You will be redirected to your bank's net banking portal.
+                      </Alert>
+                    </>
+                  )}
+
+                  {formData.paymentMethod === 'wallet' && (
+                    <>
+                      <Form.Group className="mb-3">
+                        <Form.Label>Select Wallet *</Form.Label>
+                        <Form.Select
+                          name="wallet"
+                          value={cardData.wallet || ''}
+                          onChange={handleCardChange}
+                          required
+                        >
+                          <option value="">Select your wallet</option>
+                          <option value="paytm">Paytm</option>
+                          <option value="phonepe">PhonePe</option>
+                          <option value="googlepay">Google Pay</option>
+                          <option value="amazonpay">Amazon Pay</option>
+                          <option value="mobikwik">MobiKwik</option>
+                        </Form.Select>
+                      </Form.Group>
+                      <Alert variant="info">
+                        You will be redirected to your wallet app to complete the payment.
+                      </Alert>
                     </>
                   )}
 

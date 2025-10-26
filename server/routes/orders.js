@@ -63,42 +63,76 @@ router.get('/:id', authenticateToken, validateUUID, async (req, res) => {
 // @access  Private
 router.post('/', authenticateToken, async (req, res) => {
   try {
-    const { shippingAddress, paymentMethod } = req.body;
+    const { 
+      items, 
+      shippingAddress, 
+      contactInfo, 
+      paymentMethod, 
+      totalAmount, 
+      cardData 
+    } = req.body;
+
+    // Validate required fields
+    if (!items || !Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ message: 'Order items are required' });
+    }
 
     if (!shippingAddress) {
       return res.status(400).json({ message: 'Shipping address is required' });
     }
 
-    // Get user's cart items
-    const cartItems = await CartItem.getByUserId(req.user.id);
-    
-    if (cartItems.length === 0) {
-      return res.status(400).json({ message: 'Cart is empty' });
+    if (!contactInfo) {
+      return res.status(400).json({ message: 'Contact information is required' });
     }
 
-    // Get product details and calculate total
-    let totalAmount = 0;
+    if (!paymentMethod) {
+      return res.status(400).json({ message: 'Payment method is required' });
+    }
+
+    // Validate payment method
+    const validPaymentMethods = ['card', 'upi', 'cod', 'netbanking', 'wallet'];
+    if (!validPaymentMethods.includes(paymentMethod)) {
+      return res.status(400).json({ 
+        message: 'Invalid payment method. Supported methods: card, upi, cod, netbanking, wallet' 
+      });
+    }
+
+    // Validate shipping address
+    const requiredAddressFields = ['firstName', 'lastName', 'address', 'city', 'state', 'zipCode', 'country'];
+    for (const field of requiredAddressFields) {
+      if (!shippingAddress[field]) {
+        return res.status(400).json({ message: `${field} is required in shipping address` });
+      }
+    }
+
+    // Validate contact info
+    if (!contactInfo.email || !contactInfo.phone) {
+      return res.status(400).json({ message: 'Email and phone are required in contact info' });
+    }
+
+    // Get product details and validate stock
+    let calculatedTotal = 0;
     const orderItems = [];
 
-    for (const cartItem of cartItems) {
-      const product = await Product.getById(cartItem.productId);
+    for (const item of items) {
+      const product = await Product.getById(item.productId);
       
       if (!product) {
-        return res.status(400).json({ message: `Product ${cartItem.productId} not found` });
+        return res.status(400).json({ message: `Product ${item.productId} not found` });
       }
 
-      if (product.stock < cartItem.quantity) {
+      if (product.stock < item.quantity) {
         return res.status(400).json({ 
-          message: `Insufficient stock for ${product.name}` 
+          message: `Insufficient stock for ${product.name}. Available: ${product.stock}, Requested: ${item.quantity}` 
         });
       }
 
-      const itemTotal = product.price * cartItem.quantity;
-      totalAmount += itemTotal;
+      const itemTotal = product.price * item.quantity;
+      calculatedTotal += itemTotal;
 
       orderItems.push({
-        productId: cartItem.productId,
-        quantity: cartItem.quantity,
+        productId: item.productId,
+        quantity: item.quantity,
         price: product.price,
         total: itemTotal,
         productName: product.name,
@@ -106,24 +140,33 @@ router.post('/', authenticateToken, async (req, res) => {
       });
     }
 
+    // Validate total amount
+    if (Math.abs(calculatedTotal - totalAmount) > 0.01) {
+      return res.status(400).json({ 
+        message: `Total amount mismatch. Calculated: ${calculatedTotal}, Provided: ${totalAmount}` 
+      });
+    }
+
     // Create order
     const order = await Order.create({
       userId: req.user.id,
       items: orderItems,
-      totalAmount,
+      totalAmount: calculatedTotal,
       shippingAddress,
-      paymentMethod: paymentMethod || 'credit_card',
+      contactInfo,
+      paymentMethod,
       status: 'pending',
       paymentStatus: 'pending'
     });
 
-    // Clear cart
+    // Clear user's cart after successful order creation
     await CartItem.deleteByUserId(req.user.id);
 
     // Update product stock
-    for (const cartItem of cartItems) {
-      await Product.update(cartItem.productId, {
-        stock: (await Product.getById(cartItem.productId)).stock - cartItem.quantity
+    for (const item of items) {
+      const product = await Product.getById(item.productId);
+      await Product.update(item.productId, {
+        stock: product.stock - item.quantity
       });
     }
 

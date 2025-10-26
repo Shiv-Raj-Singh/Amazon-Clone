@@ -1789,3 +1789,5 @@
 {"function":"getProducts","level":"debug","message":"🟢 EXIT: getProducts","result":{"count":1,"source":"database"},"service":"shopHub-api","timestamp":"2025-10-26 20:33:40"}
 {"function":"getProducts","level":"debug","message":"🔵 ENTRY: getProducts","params":{"limit":1},"service":"shopHub-api","timestamp":"2025-10-26 20:36:44"}
 {"function":"getProducts","level":"debug","message":"🟢 EXIT: getProducts","result":{"count":1,"source":"cache"},"service":"shopHub-api","timestamp":"2025-10-26 20:36:44"}
+{"function":"getProducts","level":"debug","message":"🔵 ENTRY: getProducts","params":{"limit":1},"service":"shopHub-api","timestamp":"2025-10-26 20:37:20"}
+{"function":"getProducts","level":"debug","message":"🟢 EXIT: getProducts","result":{"count":1,"source":"cache"},"service":"shopHub-api","timestamp":"2025-10-26 20:37:20"}
